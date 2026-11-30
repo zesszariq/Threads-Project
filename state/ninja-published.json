@@ -100,9 +100,10 @@
     "threads_post_id": "17903754510673788"
   },
   "reczz28ZCJ3WTAbZ": {
+    "published_at": "2026-11-30T18:57:29.619025+08:00",
     "reserved_at": "2026-11-30T18:57:09.519089+08:00",
-    "scheduled_for": "2026-11-30",
-    "state": "reserved"
+    "state": "root_published",
+    "threads_post_id": "18049871159636098"
   },
   "reczz28ZCJ3WTC6B": {
     "first_comment_container_id": "17998920795110850",
