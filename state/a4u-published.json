@@ -124,5 +124,10 @@
     "reserved_at": "2026-12-04T10:48:51.544205+08:00",
     "state": "published",
     "threads_post_id": "17995035317859288"
+  },
+  "reczz28iaYVWkiaT": {
+    "reserved_at": "2026-12-07T18:55:21.046814+08:00",
+    "scheduled_for": "2026-12-07",
+    "state": "reserved"
   }
 }
