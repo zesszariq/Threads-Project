@@ -213,9 +213,10 @@
   },
   "reczz28iacOXWwfg": {
     "first_comment_container_id": "18002078655110850",
+    "first_comment_id": "17967797757234773",
     "published_at": "2026-12-11T00:18:26.709908+08:00",
     "reserved_at": "2026-12-11T00:18:06.414701+08:00",
-    "state": "first_comment_pending",
+    "state": "first_comment_published",
     "threads_post_id": "18118806719135029"
   }
 }
