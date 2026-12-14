@@ -43,6 +43,8 @@ def api_get(path: str, token: str, params: dict[str, str] | None = None) -> dict
         raise InsightsError(f"HTTP {exc.code}.{detail}") from None
     except urllib.error.URLError as exc:
         raise InsightsError(f"Network error: {exc.reason}") from None
+    except (ValueError, UnicodeError):
+        raise InsightsError("Request header rejected; check this token secret for whitespace or unsupported characters.") from None
     except (UnicodeDecodeError, json.JSONDecodeError):
         raise InsightsError("Meta returned an unreadable response.") from None
     if not isinstance(payload, dict):
@@ -107,6 +109,10 @@ def check_brand(label: str, token: str, expected: str, since: str, until: str) -
         return False
     if not expected:
         print("FAILED: expected-username variable is missing.")
+        return False
+    token = token.strip()
+    if any(character.isspace() for character in token):
+        print("FAILED: access-token secret contains internal whitespace; save the token without spaces or line breaks.")
         return False
 
     try:
