@@ -1,0 +1,41 @@
+name: Threads account insights (read-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: Reporting period in days
+        type: choice
+        options:
+          - "7"
+          - "30"
+          - "90"
+        default: "30"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: threads-account-insights
+  cancel-in-progress: false
+
+jobs:
+  insights:
+    name: Fetch read-only insights for Ninja, A4U, and Pirate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Fetch account insights
+        env:
+          INSIGHTS_DAYS: ${{ inputs.days }}
+          NINJA_THREADS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN || secrets.THREADS_TOKEN }}
+          NINJA_EXPECTED_USERNAME: ${{ vars.THREADS_EXPECTED_USERNAME }}
+          A4U_THREADS_TOKEN: ${{ secrets.A4U_THREADS_ACCESS_TOKEN }}
+          A4U_EXPECTED_USERNAME: ${{ vars.A4U_THREADS_USERNAME }}
+          PIRATE_THREADS_TOKEN: ${{ secrets.PIRATE_THREADS_ACCESS_TOKEN }}
+          PIRATE_EXPECTED_USERNAME: ${{ vars.PIRATE_THREADS_USERNAME }}
+        run: python scripts/threads_insights.py
