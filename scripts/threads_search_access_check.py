@@ -8,6 +8,8 @@ import urllib.request
 BRANDS = ("NINJA", "A4U", "PIRATE")
 OWN_NAMES = {"assignment_ninja", "assignment4u_", "assignmentpirate"}
 QUERIES = ("thesis", "assignment", "student", "FYP")
+TARGET_QUERY = os.environ.get("TARGET_QUERY", "").strip()
+TARGET_USERNAME = os.environ.get("TARGET_USERNAME", "").strip().lower().lstrip("@")
 
 def check(brand):
     token = os.environ.get(f"{brand}_THREADS_TOKEN", "").strip()
@@ -16,10 +18,10 @@ def check(brand):
         return False
     successful = False
     external_found = False
-    for query in QUERIES:
+    for query in ((TARGET_QUERY,) if TARGET_QUERY else QUERIES):
         params = urllib.parse.urlencode({
             "q": query, "search_type": "RECENT",
-            "fields": "id,username,text,permalink", "limit": 25,
+            "fields": "id,username,text,permalink", "limit": 50,
         })
         req = urllib.request.Request(
             "https://graph.threads.net/keyword_search?" + params,
@@ -33,6 +35,9 @@ def check(brand):
                      if isinstance(item.get("username"), str) and item["username"]]
             external = sum(name not in OWN_NAMES for name in named)
             external_found = external_found or external > 0
+            if TARGET_USERNAME:
+                matches = sum(name == TARGET_USERNAME for name in named)
+                print(f"{brand}: known author matches={matches}")
             print(f"{brand}: query={query}; results={len(data)}; "
                   f"named={len(named)}; other accounts={external}")
         except urllib.error.HTTPError as exc:
