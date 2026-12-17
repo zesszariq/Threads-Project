@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check public search for all brands
         env:
-          NINJA_THREADS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN || secrets.THREADS_TOKEN }}
+          NINJA_THREADS_TOKEN: ${{ secrets.NINJA_THREADS_SEARCH_TOKEN || secrets.THREADS_ACCESS_TOKEN || secrets.THREADS_TOKEN }}
           A4U_THREADS_TOKEN: ${{ secrets.A4U_THREADS_ACCESS_TOKEN }}
           PIRATE_THREADS_TOKEN: ${{ secrets.PIRATE_THREADS_ACCESS_TOKEN }}
         run: python scripts/threads_search_access_check.py
