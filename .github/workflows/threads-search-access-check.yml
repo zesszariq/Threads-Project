@@ -2,6 +2,15 @@ name: Threads search access check (read-only)
 
 on:
   workflow_dispatch:
+    inputs:
+      target_query:
+        description: Optional distinctive phrase from a known public post
+        required: false
+        type: string
+      target_username:
+        description: Optional author username of that public post
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -14,6 +23,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check public search for all brands
         env:
+          TARGET_QUERY: ${{ inputs.target_query }}
+          TARGET_USERNAME: ${{ inputs.target_username }}
           NINJA_THREADS_TOKEN: ${{ secrets.NINJA_THREADS_SEARCH_TOKEN || secrets.THREADS_ACCESS_TOKEN || secrets.THREADS_TOKEN }}
           A4U_THREADS_TOKEN: ${{ secrets.A4U_THREADS_SEARCH_TOKEN || secrets.A4U_THREADS_ACCESS_TOKEN }}
           PIRATE_THREADS_TOKEN: ${{ secrets.PIRATE_THREADS_SEARCH_TOKEN || secrets.PIRATE_THREADS_ACCESS_TOKEN }}
