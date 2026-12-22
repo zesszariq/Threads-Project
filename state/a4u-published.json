@@ -180,8 +180,9 @@
     "threads_post_id": "18431006530159119"
   },
   "reczz28o2yxRWNXq": {
+    "published_at": "2026-12-22T16:25:54.909799+08:00",
     "reserved_at": "2026-12-22T16:25:12.184511+08:00",
-    "scheduled_for": "2026-12-22",
-    "state": "reserved"
+    "state": "root_published",
+    "threads_post_id": "18082519478427887"
   }
 }
