@@ -300,9 +300,10 @@
     "threads_post_id": "18168614176500830"
   },
   "reczz28qmmaQnBX7": {
+    "first_comment_container_id": "18005762217110850",
     "published_at": "2026-12-31T16:55:08.864160+08:00",
     "reserved_at": "2026-12-31T16:54:14.766639+08:00",
-    "state": "root_published",
+    "state": "first_comment_pending",
     "threads_post_id": "18111947783641583"
   },
   "reczz28qmmaQpA1b": {
